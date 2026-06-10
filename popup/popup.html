@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NotifyMe</title>
+  <link rel="stylesheet" href="popup.css" />
+</head>
+<body>
+  <div class="app">
+    <!-- 头部 -->
+    <header class="header">
+      <h1 class="title">🔔 NotifyMe</h1>
+      <div class="header-actions">
+        <button id="forceCheckBtn" class="btn btn-sm btn-outline" title="立即检查所有页面">
+          🔄 检查
+        </button>
+      </div>
+    </header>
+
+    <!-- 状态栏 -->
+    <div class="status-bar" id="statusBar">
+      <span class="status-dot" id="statusDot"></span>
+      <span id="statusText">就绪</span>
+    </div>
+
+    <!-- 监测列表 -->
+    <div class="url-list" id="urlList">
+      <!-- 由 JS 动态渲染 -->
+    </div>
+
+    <!-- 设置区 -->
+    <div class="settings">
+      <div class="setting-row">
+        <label class="setting-label">检查间隔</label>
+        <select id="intervalSelect" class="setting-select">
+          <option value="5">每 5 分钟</option>
+          <option value="10" selected>每 10 分钟</option>
+          <option value="15">每 15 分钟</option>
+          <option value="30">每 30 分钟</option>
+          <option value="60">每小时</option>
+          <option value="180">每 3 小时</option>
+          <option value="360">每 6 小时</option>
+          <option value="720">每 12 小时</option>
+          <option value="1440">每天</option>
+        </select>
+      </div>
+    </div>
+
+    <!-- 底部按钮 -->
+    <footer class="footer">
+      <button id="addUrlBtn" class="btn btn-primary">+ 添加监测网页</button>
+    </footer>
+  </div>
+
+  <!-- 添加/编辑弹窗 -->
+  <div class="modal-overlay" id="modalOverlay" style="display:none">
+    <div class="modal">
+      <h2 id="modalTitle">添加监测网页</h2>
+      <div class="modal-body">
+        <label class="form-label">网页名称（可选）</label>
+        <input type="text" id="urlNameInput" class="form-input" placeholder="例如：天气预报、新闻头条..." />
+
+        <label class="form-label">网页地址 *</label>
+        <input type="url" id="urlInput" class="form-input" placeholder="https://example.com" />
+        <p class="form-hint">输入完整的网址，包含 https://</p>
+      </div>
+      <div class="modal-actions">
+        <button id="modalCancelBtn" class="btn btn-outline">取消</button>
+        <button id="modalConfirmBtn" class="btn btn-primary">确认</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>
